@@ -18,6 +18,7 @@ If the `c1541` program is available, it will also create a disk image `80columns
 
 * The meaning of the KERNAL's COLOR variable ($0286/646)  is extended: The low nibble encodes the foreground color, and the high nibble encodes the background color.
 * Changing the VIC-II background color by writing to $D021 gets detected. The background color gets applied to the screen, and put into the upper nibble of COLOR.
+* `80COLREU` uses the first 8kB of REU (1700/1750/1764) memory to speed up scrolling. This has been tested in x64sc and on a real Commodore 64 with Kung Fu Flash 2 in REU emulation mode.
 
 ## Character Sets
 
@@ -26,7 +27,20 @@ The source contains four character sets (`charset.s`, `charset2.s` etc.) from di
 You can also `LOAD`/`RUN` a new exomizer-compressed character set into memory, though this destroys the currently-loaded BASIC program.
 
 ### charset.s: 80COLUMNS
-![](img/g1.png)![](img/t1.png)### charset2.s: COLOR 80 by Richvale Telecommunications![](img/g2.png)![](img/t2.png)### charset3.s: Highspeed80 by CKtwo![](img/g3.png)![](img/t3.png)### charset4.s: SCREEN-80 by Compute’s Gazette![](img/g4.png)![](img/t4.png)
+![](img/g1.png)
+![](img/t1.png)
+
+### charset2.s: COLOR 80 by Richvale Telecommunications
+![](img/g2.png)
+![](img/t2.png)
+
+### charset3.s: Highspeed80 by CKtwo
+![](img/g3.png)
+![](img/t3.png)
+
+### charset4.s: SCREEN-80 by Compute’s Gazette
+![](img/g4.png)
+![](img/t4.png)
 
 ## Memory Layout
 
@@ -43,6 +57,9 @@ The address range where the character sets reside is the normal location of spec
 * Add new character sets:
 	* existing 4x8 fonts from other projects (including hinted TrueType fonts!)
 	* new ones that combine the respective strengths of the existing ones
+* The REU mode could also speed the following operations:
+    * Scrolling color data
+    * Clearing the new line
 
 ## Author
 
