@@ -27,7 +27,7 @@ jobs:
     - name: build 80columns
       run: make -j$(nproc)
 
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@v7
       with:
         name: artifacts
         path: |
