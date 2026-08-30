@@ -13,9 +13,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
       with:
         submodules: true
+        persist-credentials: false
 
     - name: install deps
       run: sudo apt install vice cc65
@@ -26,7 +27,7 @@ jobs:
     - name: build 80columns
       run: make -j$(nproc)
 
-    - uses: actions/upload-artifact@v2
+    - uses: actions/upload-artifact@v7
       with:
         name: artifacts
         path: |
